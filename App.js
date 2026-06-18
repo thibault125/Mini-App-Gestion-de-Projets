@@ -24,7 +24,7 @@ import {
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyCL6DMipyn3PCDPF8hJS-cJo-3fyItwmLs',
@@ -435,18 +435,22 @@ export default function App() {
     return unsubscribe;
   }, []);
 
-  if (initializing) return <CenteredState label="Verification de la session..." />;
-
   return (
-    <NavigationContainer>
-      <RootStack.Navigator screenOptions={{ headerShown: false }}>
-        {user ? (
-          <RootStack.Screen name="AppStack" component={AppTabs} />
-        ) : (
-          <RootStack.Screen name="AuthStack" component={AuthNavigator} />
-        )}
-      </RootStack.Navigator>
-    </NavigationContainer>
+    <SafeAreaProvider>
+      {initializing ? (
+        <CenteredState label="Verification de la session..." />
+      ) : (
+        <NavigationContainer>
+          <RootStack.Navigator screenOptions={{ headerShown: false }}>
+            {user ? (
+              <RootStack.Screen name="AppStack" component={AppTabs} />
+            ) : (
+              <RootStack.Screen name="AuthStack" component={AuthNavigator} />
+            )}
+          </RootStack.Navigator>
+        </NavigationContainer>
+      )}
+    </SafeAreaProvider>
   );
 }
 
